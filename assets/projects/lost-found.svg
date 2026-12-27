@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="lf-title lf-desc">
+  <title id="lf-title">Campus Lost &amp; Found interface preview</title>
+  <desc id="lf-desc">A browser mockup of a campus lost and found app with a search bar, item cards and a reunited badge.</desc>
+  <defs>
+    <pattern id="lf-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#FFFDF7" opacity=".14"/>
+    </pattern>
+    <clipPath id="lf-window">
+      <rect x="44" y="52" width="712" height="400" rx="22"/>
+    </clipPath>
+    <clipPath id="lf-avatar-a">
+      <rect x="630" y="146" width="56" height="60" rx="14"/>
+    </clipPath>
+    <clipPath id="lf-avatar-b">
+      <rect x="636" y="284" width="54" height="60" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- notebook-blue backdrop -->
+  <rect width="800" height="500" fill="#0B132B"/>
+  <rect width="800" height="500" fill="url(#lf-dots)"/>
+  <circle cx="742" cy="58" r="128" fill="#F6C945"/>
+  <circle cx="742" cy="58" r="164" fill="none" stroke="#F6C945" stroke-width="3" stroke-dasharray="4 10" opacity=".6"/>
+  <path d="M0 430 C120 392 170 420 236 500 L0 500 Z" fill="#17233F"/>
+  <path d="M0 460 C104 428 146 448 196 500 L0 500 Z" fill="#F6C945" opacity=".9"/>
+
+  <!-- browser window -->
+  <rect x="54" y="62" width="712" height="400" rx="22" fill="#F6C945"/>
+  <rect x="44" y="52" width="712" height="400" rx="22" fill="#FFFDF7"/>
+  <g clip-path="url(#lf-window)">
+    <rect x="44" y="52" width="712" height="400" fill="#FFFDF7"/>
+    <rect x="44" y="52" width="712" height="46" fill="#F3EBDD"/>
+    <path d="M44 98 H756" stroke="#0B132B" stroke-width="3"/>
+    <circle cx="74" cy="75" r="6" fill="#F6C945" stroke="#0B132B" stroke-width="2.2"/>
+    <circle cx="94" cy="75" r="6" fill="#FFFDF7" stroke="#0B132B" stroke-width="2.2"/>
+    <circle cx="114" cy="75" r="6" fill="#FFFDF7" stroke="#0B132B" stroke-width="2.2"/>
+    <rect x="244" y="63" width="312" height="24" rx="12" fill="#FFFDF7" stroke="#0B132B" stroke-width="2"/>
+    <rect x="262" y="71" width="10" height="9" rx="2" fill="none" stroke="#0B132B" stroke-width="1.8"/>
+    <path d="M264.5 71 V68.5 A2.5 2.5 0 0 1 269.5 68.5 V71" fill="none" stroke="#0B132B" stroke-width="1.8"/>
+    <text x="400" y="80" text-anchor="middle" font-family="'Courier New', monospace" font-size="11.5" font-weight="700" fill="#3C455A">campus-lost-found.app</text>
+
+    <!-- left copy -->
+    <rect x="80" y="122" width="174" height="24" rx="12" fill="#0B132B"/>
+    <text x="167" y="138" text-anchor="middle" font-family="'Courier New', monospace" font-size="9.8" font-weight="700" letter-spacing="1.4" fill="#F6C945">CAMPUS NOTICEBOARD</text>
+
+    <text x="80" y="190" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="800" letter-spacing="-1.6" fill="#0B132B">Lost something?</text>
+    <rect x="80" y="218" width="323" height="15" rx="2" fill="#F6C945"/>
+    <text x="80" y="232" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="800" letter-spacing="-1.6" fill="#0B132B">Find it on campus.</text>
+    <text x="80" y="258" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#4B5468">Report found items or claim what you&#8217;ve lost in a few taps.</text>
+
+    <!-- search bar -->
+    <rect x="84" y="280" width="360" height="46" rx="14" fill="#0B132B"/>
+    <rect x="80" y="276" width="360" height="46" rx="14" fill="#FFFDF7" stroke="#0B132B" stroke-width="3"/>
+    <circle cx="104" cy="297" r="6.5" fill="none" stroke="#0B132B" stroke-width="2.6"/>
+    <path d="M109 302 L114 307" stroke="#0B132B" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="126" y="304" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#6B7284">Search &#8220;backpack&#8221;&#8230;</text>
+    <rect x="372" y="283" width="60" height="32" rx="9" fill="#F6C945" stroke="#0B132B" stroke-width="2.5"/>
+    <text x="402" y="303" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0B132B">Search</text>
+
+    <!-- filter chips -->
+    <g font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">
+      <rect x="80" y="338" width="46" height="28" rx="14" fill="#0B132B"/>
+      <text x="103" y="356" fill="#F6C945">All</text>
+      <rect x="134" y="338" width="90" height="28" rx="14" fill="#FFFDF7" stroke="#0B132B" stroke-width="2.4"/>
+      <text x="179" y="356" fill="#0B132B">Electronics</text>
+      <rect x="232" y="338" width="62" height="28" rx="14" fill="#FFFDF7" stroke="#0B132B" stroke-width="2.4"/>
+      <text x="263" y="356" fill="#0B132B">Books</text>
+      <rect x="302" y="338" width="46" height="28" rx="14" fill="#FFFDF7" stroke="#0B132B" stroke-width="2.4"/>
+      <text x="325" y="356" fill="#0B132B">IDs</text>
+      <rect x="356" y="338" width="54" height="28" rx="14" fill="#FFFDF7" stroke="#0B132B" stroke-width="2.4"/>
+      <text x="383" y="356" fill="#0B132B">Keys</text>
+    </g>
+    <circle cx="88" cy="404" r="4" fill="#F6C945" stroke="#0B132B" stroke-width="2"/>
+    <text x="100" y="408" font-family="'Courier New', monospace" font-size="10.5" font-weight="700" fill="#4B5468">128 ITEMS BACK HOME THIS SEMESTER</text>
+
+    <!-- found item card -->
+    <g transform="rotate(-2 590 172)">
+      <rect x="482" y="122" width="230" height="116" rx="16" fill="#0B132B" opacity=".18"/>
+      <rect x="476" y="114" width="230" height="116" rx="16" fill="#0B132B"/>
+      <rect x="490" y="128" width="128" height="22" rx="11" fill="#F6C945"/>
+      <text x="554" y="143" text-anchor="middle" font-family="'Courier New', monospace" font-size="9.5" font-weight="700" fill="#0B132B">FOUND &#183; 2H AGO</text>
+      <text x="490" y="176" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFDF7">Black backpack</text>
+      <text x="490" y="196" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#B9C1D2">Main Library &#183; Block B</text>
+      <text x="490" y="216" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#F6C945">Claim this item &#8594;</text>
+      <g clip-path="url(#lf-avatar-a)">
+        <rect x="630" y="146" width="56" height="60" rx="14" fill="#F6C945"/>
+        <path d="M635 208 C638 190 651 183 660 183 C669 183 680 191 682 208 Z" fill="#0B132B"/>
+        <circle cx="658" cy="170" r="13" fill="#B8734F"/>
+        <path d="M645 170 C646 156 670 154 671 170 C664 163 652 163 645 170 Z" fill="#101524"/>
+        <rect x="648.5" y="167" width="8" height="5.5" rx="2" fill="none" stroke="#FFFDF7" stroke-width="1.6"/>
+        <rect x="659.5" y="167" width="8" height="5.5" rx="2" fill="none" stroke="#FFFDF7" stroke-width="1.6"/>
+      </g>
+    </g>
+
+    <!-- lost item card -->
+    <g transform="rotate(2.2 594 310)">
+      <rect x="490" y="260" width="220" height="116" rx="16" fill="#0B132B"/>
+      <rect x="484" y="252" width="220" height="116" rx="16" fill="#FFFDF7" stroke="#0B132B" stroke-width="3"/>
+      <rect x="498" y="266" width="104" height="22" rx="11" fill="#F3EBDD" stroke="#0B132B" stroke-width="2"/>
+      <text x="550" y="281" text-anchor="middle" font-family="'Courier New', monospace" font-size="9.5" font-weight="700" fill="#0B132B">LOST &#183; TODAY</text>
+      <text x="498" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0B132B">Student ID card</text>
+      <text x="498" y="334" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#4B5468">Student Lounge &#183; Block A</text>
+      <rect x="496" y="344" width="112" height="7" rx="3.5" fill="#F6C945"/>
+      <text x="498" y="350" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0B132B">I found this &#8594;</text>
+      <g clip-path="url(#lf-avatar-b)">
+        <rect x="636" y="284" width="54" height="60" rx="14" fill="#0B132B"/>
+        <circle cx="663" cy="310" r="12" fill="#FFFDF7"/>
+        <path d="M641 346 C643 328 652 322 663 322 C674 322 683 328 685 346 Z" fill="#F6C945"/>
+        <circle cx="658" cy="309" r="2.2" fill="#0B132B"/>
+        <circle cx="668" cy="309" r="2.2" fill="#0B132B"/>
+        <path d="M658 315 Q663 320 668 315" fill="none" stroke="#0B132B" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- reunited sticker -->
+    <g transform="rotate(9 712 86)">
+      <circle cx="712" cy="86" r="43" fill="#F6C945" stroke="#0B132B" stroke-width="4"/>
+      <circle cx="712" cy="86" r="35" fill="none" stroke="#0B132B" stroke-width="1.6" stroke-dasharray="3 5"/>
+      <text x="712" y="80" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.2" fill="#0B132B">REUNITED</text>
+      <text x="712" y="103" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" letter-spacing="-1" fill="#0B132B">128&#215;</text>
+    </g>
+  </g>
+  <rect x="44" y="52" width="712" height="400" rx="22" fill="none" stroke="#0B132B" stroke-width="4"/>
+
+  <!-- corner sparkles -->
+  <path d="M34 408 C36 420 42 426 54 428 C42 430 36 436 34 448 C32 436 26 430 14 428 C26 426 32 420 34 408 Z" fill="#F6C945"/>
+  <path d="M772 418 C774 428 779 433 789 435 C779 437 774 442 772 452 C770 442 765 437 755 435 C765 433 770 428 772 418 Z" fill="#FFFDF7"/>
+</svg>

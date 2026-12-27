@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrated portrait of Nahom Tadesse</title>
+  <desc id="desc">A friendly illustrated avatar of a student with glasses and a navy hoodie on a warm yellow background.</desc>
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#0B132B" opacity=".22"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect width="600" height="600"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="600" height="600" fill="#F6C945"/>
+    <rect width="600" height="600" fill="url(#dots)"/>
+    <circle cx="300" cy="296" r="210" fill="#FFFDF7" stroke="#0B132B" stroke-width="5"/>
+
+    <!-- hoodie body -->
+    <path d="M28 600 C48 506 142 447 240 426 L360 426 C458 447 552 506 572 600 Z" fill="#0B132B"/>
+    <path d="M242 468 C228 516 220 560 216 600" fill="none" stroke="#243055" stroke-width="5" stroke-linecap="round"/>
+    <path d="M358 468 C372 516 380 560 384 600" fill="none" stroke="#243055" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- neck -->
+    <path d="M262 344 H338 V430 C338 456 262 456 262 430 Z" fill="#A86744"/>
+    <path d="M262 350 C280 384 320 384 338 350 V378 C320 398 280 398 262 378 Z" fill="#8E5438"/>
+
+    <!-- ears -->
+    <ellipse cx="190" cy="272" rx="23" ry="34" fill="#A86744"/>
+    <ellipse cx="410" cy="272" rx="23" ry="34" fill="#A86744"/>
+    <path d="M185 261 C179 270 180 282 187 289" fill="none" stroke="#8E5438" stroke-width="5" stroke-linecap="round"/>
+    <path d="M415 261 C421 270 420 282 413 289" fill="none" stroke="#8E5438" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- head -->
+    <path d="M300 128 C375 128 421 184 417 262 C413 342 366 393 300 393 C234 393 187 342 183 262 C179 184 225 128 300 128 Z" fill="#B8734F"/>
+    <ellipse cx="232" cy="318" rx="24" ry="15" fill="#C9825D" opacity=".55"/>
+    <ellipse cx="368" cy="318" rx="24" ry="15" fill="#C9825D" opacity=".55"/>
+
+    <!-- hair -->
+    <path d="M180 256 C170 172 222 102 300 102 C380 102 430 168 420 258 C411 219 391 191 357 179 C329 170 272 170 244 184 C213 198 194 224 180 256 Z" fill="#101524"/>
+    <circle cx="202" cy="220" r="17" fill="#101524"/>
+    <circle cx="220" cy="194" r="19" fill="#101524"/>
+    <circle cx="247" cy="175" r="18" fill="#101524"/>
+    <circle cx="277" cy="164" r="18" fill="#101524"/>
+    <circle cx="308" cy="162" r="19" fill="#101524"/>
+    <circle cx="338" cy="168" r="18" fill="#101524"/>
+    <circle cx="366" cy="180" r="18" fill="#101524"/>
+    <circle cx="391" cy="198" r="18" fill="#101524"/>
+    <circle cx="409" cy="222" r="16" fill="#101524"/>
+    <path d="M224 160 C242 132 272 118 302 117" fill="none" stroke="#2B365A" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+    <path d="M332 119 C360 124 382 142 395 164" fill="none" stroke="#2B365A" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+
+    <!-- brows -->
+    <path d="M228 226 Q253 213 280 224" fill="none" stroke="#0B132B" stroke-width="8" stroke-linecap="round"/>
+    <path d="M320 224 Q348 213 373 226" fill="none" stroke="#0B132B" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- glasses -->
+    <rect x="212" y="240" width="78" height="58" rx="19" fill="#FFFDF7" fill-opacity=".26" stroke="#0B132B" stroke-width="7"/>
+    <rect x="310" y="240" width="78" height="58" rx="19" fill="#FFFDF7" fill-opacity=".26" stroke="#0B132B" stroke-width="7"/>
+    <path d="M290 262 Q300 253 310 262" fill="none" stroke="#0B132B" stroke-width="7" stroke-linecap="round"/>
+    <path d="M212 260 L190 255 M388 260 L410 255" fill="none" stroke="#0B132B" stroke-width="7" stroke-linecap="round"/>
+    <path d="M224 282 L246 252 M330 276 L340 262" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+
+    <!-- eyes -->
+    <circle cx="252" cy="269" r="7.5" fill="#0B132B"/>
+    <circle cx="348" cy="269" r="7.5" fill="#0B132B"/>
+    <circle cx="254.5" cy="266.5" r="2.3" fill="#FFFDF7"/>
+    <circle cx="350.5" cy="266.5" r="2.3" fill="#FFFDF7"/>
+
+    <!-- nose + smile -->
+    <path d="M300 278 C297 296 288 305 297 311 C301 313 306 312 309 310" fill="none" stroke="#8E5438" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M271 333 Q300 358 333 332" fill="none" stroke="#0B132B" stroke-width="7" stroke-linecap="round"/>
+    <path d="M286 350 Q300 356 315 349" fill="none" stroke="#8E5438" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- hood collar + strings -->
+    <path d="M204 432 C217 492 261 523 300 527 C339 523 383 492 396 432 C371 451 340 459 300 459 C260 459 229 451 204 432 Z" fill="#17223F"/>
+    <path d="M204 432 C217 492 261 523 300 527 C339 523 383 492 396 432" fill="none" stroke="#2B365A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M276 476 C271 510 267 545 266 574" fill="none" stroke="#FFFDF7" stroke-width="8" stroke-linecap="round"/>
+    <path d="M326 476 C332 508 337 540 340 568" fill="none" stroke="#FFFDF7" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="266" cy="578" r="7" fill="#F6C945" stroke="#0B132B" stroke-width="3.5"/>
+    <circle cx="340" cy="572" r="7" fill="#F6C945" stroke="#0B132B" stroke-width="3.5"/>
+
+    <!-- chest badge -->
+    <g transform="translate(444 500)">
+      <rect x="0" y="0" width="58" height="66" rx="10" fill="#F6C945" stroke="#FFFDF7" stroke-width="4"/>
+      <path d="M15 21 H43 M15 33 H36 M15 45 H43" stroke="#0B132B" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
