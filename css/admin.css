@@ -1,0 +1,333 @@
+/* ==========================================================================
+   ADMIN / PORTFOLIO EDITOR — extends css/styles.css notebook design system
+   ========================================================================== */
+
+.admin-main {
+  padding: clamp(28px, 4vw, 52px) 0 80px;
+  min-height: calc(100vh - var(--header-h));
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--accent-tint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.admin-user-pill[hidden] {
+  display: none;
+}
+
+.admin-auth-wrap {
+  max-width: 520px;
+  margin: 24px auto 0;
+}
+
+.admin-card {
+  padding: clamp(20px, 3vw, 30px);
+  border: var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px dashed rgba(11, 19, 43, 0.18);
+}
+
+.admin-card__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.admin-hint {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1.5px dashed rgba(11, 19, 43, 0.28);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.admin-hint strong {
+  color: var(--ink);
+}
+
+.admin-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.admin-tab:hover {
+  background: var(--accent-tint);
+  transform: translate(-1px, -1px);
+}
+
+.admin-tab[aria-selected='true'] {
+  background: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.admin-status {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: var(--border);
+  border-radius: 14px;
+  background: var(--accent-tint);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+.admin-status[hidden] {
+  display: none;
+}
+
+.admin-status.is-error {
+  border-color: var(--danger);
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.admin-panel[hidden] {
+  display: none;
+}
+
+.admin-stack {
+  display: grid;
+  gap: 22px;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.admin-form-grid .field {
+  margin-bottom: 0;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field__help {
+  margin-top: 5px;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.field select {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: var(--border);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  box-shadow: inset 2px 2px 0 rgba(11, 19, 43, 0.06);
+}
+
+.field select:focus {
+  outline: none;
+  background: #fffefb;
+  box-shadow:
+    0 0 0 3px var(--accent),
+    0 0 0 5px var(--ink);
+}
+
+.admin-sticky-save {
+  position: sticky;
+  bottom: 18px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border: var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.admin-list {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-item {
+  padding: 16px 18px;
+  border: var(--border);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+.admin-item__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.admin-item__meta {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.admin-item__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.admin-item__desc {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+
+.admin-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn--danger {
+  background: var(--danger-tint);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn--danger:hover {
+  background: var(--danger);
+  color: #fffdf7;
+}
+
+.admin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.admin-empty {
+  padding: 24px;
+  border: 1.5px dashed rgba(11, 19, 43, 0.25);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .admin-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sticky-save {
+    justify-content: stretch;
+  }
+
+  .admin-sticky-save .btn {
+    width: 100%;
+  }
+}

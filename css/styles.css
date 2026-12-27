@@ -183,6 +183,10 @@ em {
   transform: translateY(0);
 }
 
+main:focus {
+  outline: none;
+}
+
 .icon-sprite {
   position: absolute;
   width: 0;
@@ -416,6 +420,12 @@ em {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .site-nav__list {
@@ -2017,7 +2027,7 @@ em {
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #767e91;
+  color: #626a7e;
   opacity: 1;
 }
 
@@ -2335,9 +2345,17 @@ em {
     box-shadow: none;
   }
 
+  .nav-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .nav-edit,
   .nav-cv {
     width: 100%;
-    margin-top: 6px;
+    margin-top: 0;
     padding: 14px 16px;
     border-radius: 12px;
     font-size: 0.93rem;

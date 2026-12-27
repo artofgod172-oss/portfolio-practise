@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Editor — Nahom Tadesse</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Back to portfolio">
+        <span class="brand__mark" aria-hidden="true">N</span>
+        <span class="brand__text">nahom<span>.editor</span></span>
+      </a>
+
+      <div class="admin-header-actions">
+        <span class="admin-user-pill" id="admin-user-pill" hidden></span>
+        <a class="btn btn--small btn--ghost" href="index.html">View portfolio</a>
+        <button class="btn btn--small btn--dark" id="sign-out-btn" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- ==================== AUTH SCREEN ==================== -->
+      <section class="admin-auth-wrap" id="auth-panel" aria-labelledby="auth-title">
+        <div class="admin-card">
+          <div class="admin-card__head">
+            <div>
+              <p class="section-label"><span>CMS</span> Supabase Auth</p>
+              <h1 class="admin-card__title" id="auth-title">Sign in to edit your portfolio</h1>
+            </div>
+            <span class="contact-form__badge">Admin</span>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="login-email">Admin email</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your Supabase user password" required>
+            </div>
+            <button class="btn btn--dark contact-form__submit" id="login-submit" type="submit">Sign in</button>
+            <p class="contact-form__status" id="login-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="admin-hint">
+            <strong>First time signing in?</strong>
+            <ol style="margin: 8px 0 0 18px;">
+              <li>Run <code>supabase-full-cms.sql</code> in your Supabase <strong>SQL Editor</strong>.</li>
+              <li>Open <strong>Supabase → Authentication → Users → Add user</strong> to create your email &amp; password.</li>
+              <li>Under <strong>Authentication → Sign In / Providers</strong>, turn off public sign-ups so only you can log in.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== EDITOR DASHBOARD ==================== -->
+      <section id="admin-dashboard" hidden aria-label="Portfolio content editor">
+        <div class="admin-top-bar">
+          <div>
+            <p class="section-label"><span>CMS</span> Live Supabase Editor</p>
+            <h1 class="section-title" style="margin-bottom: 4px;">Edit your <span class="marker">portfolio.</span></h1>
+          </div>
+          <button class="btn btn--small btn--ghost" id="refresh-all-btn" type="button">Refresh from Supabase</button>
+        </div>
+
+        <div class="admin-status" id="admin-status" role="status" aria-live="polite" hidden></div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Portfolio sections">
+          <button class="admin-tab" type="button" role="tab" aria-selected="true" data-tab="site">Site &amp; Profile</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="projects">
+            Projects <span class="admin-badge" id="projects-count">0</span>
+          </button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="skills">
+            Skills <span class="admin-badge" id="skills-count">0</span>
+          </button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="messages">
+            Messages <span class="admin-badge" id="messages-count">0</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: SITE & PROFILE CONTENT -->
+        <div class="admin-panel" id="panel-site" role="tabpanel">
+          <form class="admin-stack" id="site-content-form">
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Hero &amp; Identity</h2>
+                <span class="contact-form__badge">Top</span>
+              </div>
+              <div class="admin-form-grid">
+                <div class="field">
+                  <label for="sc-brand_mark">Brand monogram</label>
+                  <input id="sc-brand_mark" name="brand_mark" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-brand_name">Brand name</label>
+                  <input id="sc-brand_name" name="brand_name" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-brand_tld">Brand suffix</label>
+                  <input id="sc-brand_tld" name="brand_tld" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-full_name">Full name</label>
+                  <input id="sc-full_name" name="full_name" type="text" required>
+                </div>
+                <div class="field field--full">
+                  <label for="sc-role_eyebrow">Role eyebrow</label>
+                  <input id="sc-role_eyebrow" name="role_eyebrow" type="text" required>
+                </div>
+                <div class="field field--full">
+                  <label for="sc-hero_title">Hero headline</label>
+                  <textarea id="sc-hero_title" name="hero_title" rows="2" required></textarea>
+                  <p class="field__help">Wrap words in <code>{braces}</code> for yellow marker highlight, e.g. <code>I build {useful}</code>.</p>
+                </div>
+                <div class="field field--full">
+                  <label for="sc-hero_lead">Hero lead paragraph</label>
+                  <textarea id="sc-hero_lead" name="hero_lead" rows="3" required></textarea>
+                </div>
+                <div class="field field--full">
+                  <label for="sc-hero_note">Hero location / availability note</label>
+                  <input id="sc-hero_note" name="hero_note" type="text" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Student Pass Card &amp; Code Snippet</h2>
+                <span class="contact-form__badge">Visual</span>
+              </div>
+              <div class="admin-form-grid">
+                <div class="field">
+                  <label for="sc-pass_no">Pass number</label>
+                  <input id="sc-pass_no" name="pass_no" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-portrait_url">Portrait image path / URL</label>
+                  <input id="sc-portrait_url" name="portrait_url" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-pass_role">Pass card subtitle</label>
+                  <input id="sc-pass_role" name="pass_role" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-pass_location">Pass location</label>
+                  <input id="sc-pass_location" name="pass_location" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-pass_class_year">Class year</label>
+                  <input id="sc-pass_class_year" name="pass_class_year" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-sticker_text">Rotating sticker ring text</label>
+                  <input id="sc-sticker_text" name="sticker_text" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-code_role">Code snippet role</label>
+                  <input id="sc-code_role" name="code_role" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-code_stack">Code snippet stack (comma-separated)</label>
+                  <input id="sc-code_stack" name="code_stack" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-code_learning">Code snippet learning</label>
+                  <input id="sc-code_learning" name="code_learning" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-code_motto">Code snippet motto</label>
+                  <input id="sc-code_motto" name="code_motto" type="text" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Skills Ticker Strip</h2>
+                <span class="contact-form__badge">Ticker</span>
+              </div>
+              <div class="field">
+                <label for="sc-ticker_items">Ticker items (one per line)</label>
+                <textarea id="sc-ticker_items" name="ticker_items" rows="6" required></textarea>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">About &amp; Quick Snapshot</h2>
+                <span class="contact-form__badge">01 About</span>
+              </div>
+              <div class="admin-form-grid">
+                <div class="field field--full">
+                  <label for="sc-about_title">About section title</label>
+                  <input id="sc-about_title" name="about_title" type="text" required>
+                </div>
+                <div class="field field--full">
+                  <label for="sc-about_lead">About lead</label>
+                  <textarea id="sc-about_lead" name="about_lead" rows="2" required></textarea>
+                </div>
+                <div class="field field--full">
+                  <label for="sc-about_bio_1">Bio paragraph 1</label>
+                  <textarea id="sc-about_bio_1" name="about_bio_1" rows="3" required></textarea>
+                </div>
+                <div class="field field--full">
+                  <label for="sc-about_bio_2">Bio paragraph 2</label>
+                  <textarea id="sc-about_bio_2" name="about_bio_2" rows="3" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="sc-about_quote">Working rule quote</label>
+                  <input id="sc-about_quote" name="about_quote" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-about_quote_cite">Quote attribution</label>
+                  <input id="sc-about_quote_cite" name="about_quote_cite" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-snapshot_based_in">Snapshot: Based in</label>
+                  <input id="sc-snapshot_based_in" name="snapshot_based_in" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-snapshot_education">Snapshot: Education</label>
+                  <input id="sc-snapshot_education" name="snapshot_education" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-snapshot_focus">Snapshot: Focus</label>
+                  <input id="sc-snapshot_focus" name="snapshot_focus" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-snapshot_learning">Snapshot: Currently learning</label>
+                  <input id="sc-snapshot_learning" name="snapshot_learning" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-snapshot_availability">Snapshot: Availability</label>
+                  <input id="sc-snapshot_availability" name="snapshot_availability" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-snapshot_foot">Snapshot footer status</label>
+                  <input id="sc-snapshot_foot" name="snapshot_foot" type="text" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Section Headings, Links &amp; Footer</h2>
+                <span class="contact-form__badge">02–04</span>
+              </div>
+              <div class="admin-form-grid">
+                <div class="field">
+                  <label for="sc-skills_title">Skills title</label>
+                  <input id="sc-skills_title" name="skills_title" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-skills_aside">Skills intro text</label>
+                  <textarea id="sc-skills_aside" name="skills_aside" rows="2" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="sc-skills_note_label">Skills banner label</label>
+                  <input id="sc-skills_note_label" name="skills_note_label" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-skills_note_text">Skills banner text</label>
+                  <input id="sc-skills_note_text" name="skills_note_text" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-projects_title">Projects title</label>
+                  <input id="sc-projects_title" name="projects_title" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-projects_aside">Projects intro text</label>
+                  <textarea id="sc-projects_aside" name="projects_aside" rows="2" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="sc-contact_title">Contact title</label>
+                  <input id="sc-contact_title" name="contact_title" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-contact_lead">Contact lead</label>
+                  <textarea id="sc-contact_lead" name="contact_lead" rows="2" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="sc-email">Public email</label>
+                  <input id="sc-email" name="email" type="email" required>
+                </div>
+                <div class="field">
+                  <label for="sc-cv_url">CV file path / URL</label>
+                  <input id="sc-cv_url" name="cv_url" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sc-github_url">GitHub URL</label>
+                  <input id="sc-github_url" name="github_url" type="url" required>
+                </div>
+                <div class="field">
+                  <label for="sc-linkedin_url">LinkedIn URL</label>
+                  <input id="sc-linkedin_url" name="linkedin_url" type="url" required>
+                </div>
+                <div class="field field--full">
+                  <label for="sc-footer_bio">Footer bio</label>
+                  <textarea id="sc-footer_bio" name="footer_bio" rows="2" required></textarea>
+                </div>
+                <div class="field field--full">
+                  <label for="sc-footer_meta">Footer version tag</label>
+                  <input id="sc-footer_meta" name="footer_meta" type="text" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-sticky-save">
+              <span class="field__help" style="margin: 0;">Changes save directly to <code>public.site_content</code> in Supabase.</span>
+              <button class="btn btn--primary" id="save-site-btn" type="submit">Save site content</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 2: PROJECTS -->
+        <div class="admin-panel" id="panel-projects" role="tabpanel" hidden>
+          <div class="admin-split">
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Saved projects</h2>
+                <button class="btn btn--small btn--ghost" id="new-project-btn" type="button">+ New project</button>
+              </div>
+              <div class="admin-list" id="projects-list"></div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title" id="project-form-heading">Add project</h2>
+                <span class="contact-form__badge" id="project-form-badge">New</span>
+              </div>
+              <form id="project-form">
+                <input id="project-db-id" type="hidden">
+                <div class="admin-form-grid">
+                  <div class="field">
+                    <label for="pf-display_index">Card number</label>
+                    <input id="pf-display_index" name="display_index" type="text" placeholder="04" required>
+                  </div>
+                  <div class="field">
+                    <label for="pf-year">Year</label>
+                    <input id="pf-year" name="year" type="text" placeholder="2026" required>
+                  </div>
+                  <div class="field">
+                    <label for="pf-title">Project title</label>
+                    <input id="pf-title" name="title" type="text" placeholder="My Project" required>
+                  </div>
+                  <div class="field">
+                    <label for="pf-slug">Slug (unique ID)</label>
+                    <input id="pf-slug" name="slug" type="text" placeholder="my-project" required>
+                  </div>
+                  <div class="field field--full">
+                    <label for="pf-category">Category</label>
+                    <input id="pf-category" name="category" type="text" placeholder="Web app" required>
+                  </div>
+                  <div class="field field--full">
+                    <label for="pf-impact">One-line impact</label>
+                    <input id="pf-impact" name="impact" type="text" placeholder="Short outcome summary" required>
+                  </div>
+                  <div class="field field--full">
+                    <label for="pf-description">Description</label>
+                    <textarea id="pf-description" name="description" rows="3" required></textarea>
+                  </div>
+                  <div class="field field--full">
+                    <label for="pf-tech">Tech stack (comma-separated)</label>
+                    <input id="pf-tech" name="tech" type="text" placeholder="HTML, CSS, JavaScript, Supabase" required>
+                  </div>
+                  <div class="field field--full">
+                    <label for="pf-image">Preview image path / URL</label>
+                    <input id="pf-image" name="image" type="text" placeholder="assets/projects/lost-found.svg" required>
+                  </div>
+                  <div class="field field--full">
+                    <label for="pf-image_alt">Preview image alt text</label>
+                    <input id="pf-image_alt" name="image_alt" type="text" required>
+                  </div>
+                  <div class="field">
+                    <label for="pf-live_url">Live demo URL</label>
+                    <input id="pf-live_url" name="live_url" type="url" placeholder="https://...">
+                  </div>
+                  <div class="field">
+                    <label for="pf-repo_url">GitHub repo URL</label>
+                    <input id="pf-repo_url" name="repo_url" type="url" placeholder="https://github.com/...">
+                  </div>
+                </div>
+                <div class="admin-form-actions">
+                  <button class="btn btn--primary" id="save-project-btn" type="submit">Save project</button>
+                  <button class="btn btn--ghost" id="cancel-project-btn" type="button" hidden>Cancel edit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SKILLS -->
+        <div class="admin-panel" id="panel-skills" role="tabpanel" hidden>
+          <div class="admin-split">
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Skill cards</h2>
+                <button class="btn btn--small btn--ghost" id="new-skill-btn" type="button">+ New skill card</button>
+              </div>
+              <div class="admin-list" id="skills-list"></div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title" id="skill-form-heading">Add skill card</h2>
+                <span class="contact-form__badge" id="skill-form-badge">New</span>
+              </div>
+              <form id="skill-form">
+                <input id="skill-db-id" type="hidden">
+                <div class="admin-form-grid">
+                  <div class="field">
+                    <label for="sf-display_index">Card number</label>
+                    <input id="sf-display_index" name="display_index" type="text" placeholder="05" required>
+                  </div>
+                  <div class="field">
+                    <label for="sf-icon">Icon</label>
+                    <select id="sf-icon" name="icon" required>
+                      <option value="layout">layout</option>
+                      <option value="database">database</option>
+                      <option value="code">code</option>
+                      <option value="terminal">terminal</option>
+                      <option value="sparkle">sparkle</option>
+                      <option value="clock">clock</option>
+                      <option value="map-pin">map-pin</option>
+                      <option value="graduation">graduation</option>
+                    </select>
+                  </div>
+                  <div class="field field--full">
+                    <label for="sf-title">Card title</label>
+                    <input id="sf-title" name="title" type="text" placeholder="Frontend development" required>
+                  </div>
+                  <div class="field field--full">
+                    <label for="sf-description">Description</label>
+                    <textarea id="sf-description" name="description" rows="3" required></textarea>
+                  </div>
+                  <div class="field field--full">
+                    <label for="sf-tags">Tags (comma-separated)</label>
+                    <input id="sf-tags" name="tags" type="text" placeholder="HTML5, CSS3, JavaScript" required>
+                  </div>
+                </div>
+                <div class="admin-form-actions">
+                  <button class="btn btn--primary" id="save-skill-btn" type="submit">Save skill card</button>
+                  <button class="btn btn--ghost" id="cancel-skill-btn" type="button" hidden>Cancel edit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CONTACT MESSAGES -->
+        <div class="admin-panel" id="panel-messages" role="tabpanel" hidden>
+          <div class="admin-card">
+            <div class="admin-card__head">
+              <h2 class="admin-card__title">Contact form inbox</h2>
+              <button class="btn btn--small btn--ghost" id="refresh-messages-btn" type="button">Reload messages</button>
+            </div>
+            <div class="admin-list" id="messages-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

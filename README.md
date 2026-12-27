@@ -29,7 +29,7 @@ A clean, responsive developer portfolio built with **vanilla HTML5, CSS3 and ES6
 - Visible keyboard focus rings, skip-to-content link, accessible mobile menu (Escape / outside click)
 - `prefers-reduced-motion` support for all animations and smooth scrolling
 - Decorative art hidden from assistive tech; meaningful images have alt text
-- Self-hosted fonts and images — the site works offline after the first load
+- Self-hosted fonts and images — zero external CDN requests at runtime
 
 ---
 
@@ -79,7 +79,7 @@ python -m http.server 5500
 # then open http://localhost:5500
 ```
 
-> If the page ever fails to load the module, a built-in fallback reveals all content after ~1.8 seconds so nothing stays hidden.
+> If the page ever fails to load the module, a built-in fallback reveals all content after ~1.8 seconds and shows a reminder in the Projects section explaining how to serve the site locally.
 
 ---
 
@@ -135,6 +135,7 @@ No HTML rewrite required.
    - **GitHub Pages** — repo **Settings → Pages → Branch: `main` / `(root)` → Save**. `index.html` is already in the root.
    - **Netlify Drop** — drag this folder onto `app.netlify.com/drop`.
 3. **Check on a phone**, then post your live URL + repo link in the class Telegram group.
+4. Update the two placeholder lines at the top of this README, and change `og:image` in `index.html` to `https://your-domain/assets/og-image.png` so social previews work everywhere.
 
 ---
 
