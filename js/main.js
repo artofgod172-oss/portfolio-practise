@@ -256,7 +256,7 @@ const applySiteContent = (content) => {
   const codeEl = $('#hero-code-snippet');
   if (codeEl) {
     const varName = escapeHTML(
-      (content.brand_name || 'nahom').toLowerCase().replace(/[^a-z0-9_]/g, '') || 'dev'
+      (content.brand_name || 'bantamlak').toLowerCase().replace(/[^a-z0-9_]/g, '') || 'dev'
     );
     const stackItems = Array.isArray(content.code_stack) ? content.code_stack : [];
     const stackCode = stackItems
@@ -573,7 +573,7 @@ const initContactForm = () => {
     const name = fields.name.input.value.trim();
     const email = fields.email.input.value.trim();
     const message = fields.message.input.value.trim();
-    const fallbackEmail = form.dataset.email || 'hello@nahomtadesse.dev';
+    const fallbackEmail = form.dataset.email || 'artofgod172@gmail.com';
 
     setSubmitting(true);
     setStatus('Sending your message…');
