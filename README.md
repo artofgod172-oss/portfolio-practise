@@ -1,13 +1,13 @@
-# Nahom Tadesse — Portfolio v1
+# Bantamlak Abebe — Portfolio v1
 
 A clean, responsive developer portfolio built with **vanilla HTML5, CSS3 and ES6 JavaScript** — no React, no Tailwind, no build step. It follows the Session 01 Launch mission: design it, build it locally, push it to GitHub, and ship it live.
 
-> **Live URL:** add your deployed link here after shipping (for example `https://nahomtadesse.vercel.app`)
+> **Live URL:** add your deployed link here after shipping (for example `https://bantamlakabebe.vercel.app`)
 > **GitHub repo:** add your repository link here after pushing
 
 ![Portfolio preview](assets/og-image.png)
 
-> **Note on content:** This v1 ships with a complete sample persona — Nahom Tadesse, a Computer Science student at Ambo University, Woliso Campus — plus sample projects, links, an illustrated avatar and a one-page CV. Replace the details with your own real information before sharing the site publicly. Every place to customize is listed below.
+> **Note on content:** This v1 ships with a complete sample persona —  Bantamlak Abebe, a Computer Science student at Ambo University, Woliso Campus — plus sample projects, links, an illustrated avatar and a one-page CV. Replace the details with your own real information before sharing the site publicly. Every place to customize is listed below.
 
 ---
 
@@ -47,7 +47,7 @@ portfolio/
 │   ├── favicon.svg            # Yellow "N" monogram favicon
 │   ├── portrait.svg           # Illustrated avatar used on the ID card
 │   ├── og-image.png           # Social-sharing preview image
-│   ├── Nahom-Tadesse-CV.pdf   # Downloadable one-page CV
+│   ├── Bantamlak_Abebe_CV.pdf   # Downloadable one-page CV
 │   ├── fonts/
 │   │   ├── plus-jakarta-sans-latin.woff2
 │   │   └── jetbrains-mono-latin.woff2
