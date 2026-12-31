@@ -145,7 +145,7 @@ VALUES (
   'Class of ''27',
   'IT student',
   ARRAY['HTML', 'CSS', 'JS'],
-  'databases',
+  'backend & cybersecurity',
   'ship & refine',
   'OPEN TO INTERNSHIPS • LET''S BUILD • ',
   ARRAY[
@@ -167,7 +167,7 @@ VALUES (
   'Woliso, Ethiopia',
   'BSc Computer Science, Ambo University',
   'Front-end & web fundamentals',
-  'Supabase & PostgreSQL',
+  'Backend & Cybersecurity',
   'Open to internships & team projects',
   'Notebook open · Currently building in public',
   'The tools I {build} with.',
