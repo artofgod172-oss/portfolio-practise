@@ -160,7 +160,7 @@ VALUES (
   ],
   'A student by day, {builder} by instinct.',
   'I like the moment an idea stops being a sketch and starts working in a browser — clean layout, clear words, and code that behaves on every screen.',
-  'I''m Bantamlak Abebe, a third-year Information Technology student at Ambo University, Woliso Campus. My first taste of building for the web was a tiny HTML page for a class assignment; since then I''ve been hooked on turning campus problems into small, useful web apps.',
+  'I''m Bantamlak Abebe, a second-year Information Technology student at Ambo University, Woliso Campus. My first taste of building for the web was a tiny HTML page for a class assignment; since then I''ve been hooked on turning campus problems into small, useful web apps.',
   'Right now I''m sharpening my front-end fundamentals with vanilla HTML, CSS and JavaScript while strengthening my backend base in C++, Java, PHP and SQL. Next on the list: connecting this portfolio to a real database.',
   '“Keep it simple. Make it accessible. Ship it.”',
   '— my working rule',
